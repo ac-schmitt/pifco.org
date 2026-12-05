@@ -1,7 +1,7 @@
 ---
 title: "Feuerprobe"
 slug: "feuerprobe"
-date: 2026-11-07T15:57:19+01:00
+date: 2026-12-05T15:57:19+01:00
 draft: false
 toc: false
 images:
