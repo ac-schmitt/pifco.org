@@ -21,15 +21,17 @@ jobs:
           hugo-version: 'latest'
           extended: true
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 'lts/*'
-
+      # Hugo's toCSS needs the native Dart Sass binary (the npm "sass" package
+      # is a JS build and fails with "unexpected EOF" on current Hugo).
       - name: Install Dart Sass
+        env:
+          DART_SASS_VERSION: 1.108.2
         run: |
-          npm install --global sass@1.77.8
-          sass --version
+          curl -fsSL "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz" | tar -xz -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/dart-sass" >> "$GITHUB_PATH"
+
+      - name: Check Dart Sass
+        run: sass --version
 
       - name: Build
         run: hugo --minify
